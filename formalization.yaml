@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "The White Queen and the Red Queen: the 120-cell built from the 600-cell"
+  description: >-
+    The White Queen is the regular 600-cell, given by its 120 corners on the
+    unit sphere in the standard coordinates (the 8 points plus or minus e_i,
+    the 16 points (plus or minus 1/2, ...), and the 96 sign changes of the even
+    orderings of (phi/2, 1/2, 1/(2 phi), 0)); her cells are the sets of four
+    corners pairwise at her edge 1/phi. The Red Queen is the set of the centres
+    of those cells. The entry proves, from these readable definitions: the
+    White Queen has 120 corners at least 1/phi apart and exactly 600 cells; the
+    Red Queen has 600 corners at least 1/4 apart and 1200 edges of length 1/4;
+    her faces, the centres of the cells round each edge of the White Queen,
+    are 720 regular pentagons of side 1/4, each in exactly two of her cells;
+    her cells, the centres of the cells round each corner w of the White
+    Queen, are 120 regular dodecahedra of edge 1/4 (similar to the standard
+    dodecahedron with factor phi/8), each centred on the ray to w. Along the
+    corner (1, 0, 0, 0) the 600 corners of the Red Queen stand in fifteen
+    layers of 20, 20, 30, 60, 60, 60, 20, 60, 20, 60, 60, 60, 30, 20, 20 and the
+    120 corners of the White Queen in nine layers of 1, 12, 20, 12, 30, 12, 20,
+    12, 1. The construction of the 120-cell from the centres of the cells of
+    the 600-cell (its polar) is classical; the entry claims no new mathematics,
+    only the formalization of DICTO's White Queen and Red Queen. The proofs
+    connect the real definitions to exact lists over Z[phi] (eight whole
+    numbers per point) checked by kernel evaluation (decide +kernel): DICTO's
+    records 079 (the 600 corners of the 120-cell, least distance) and 040 (the
+    Red Queen built from the White Queen), and a new check that every four
+    corners pairwise one edge apart lie on one cell. Audience: researchers on
+    regular polytopes and Mathlib contributors.
+  authors:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52B11", "52B15", "03B35"]
+
+sources:
+  - title: "The Red Queen 120-cell: Aristotle's five pyramids as the cores of the regular four-dimensional solids"
+    authors:
+      - "DICTO"
+    id: "doi:10.5281/zenodo.23716140"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.23716140"
+    relationship: "formalizes"
+    note: >-
+      Section 2 (the Red Queen built from the White Queen: corners, edges,
+      pentagons, dodecahedral cells, the fifteen and nine layers) is
+      formalized, from the coordinates of the White Queen. Not formalized: the
+      five pyramids, the perspective shadows and the stellations.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "The White Queen 600-cell: an Exact Atlas of the Slices and Shadows of the 600-cell, and its Fifteen Cleo Shells"
+    authors:
+      - "DICTO"
+    id: "doi:10.5281/zenodo.23690856"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.23690856"
+    relationship: "background"
+    note: >-
+      The White Queen and her fifteen shells of cell centres along one corner
+      (the fifteen layers of the Red Queen here). The atlas of slices and
+      shadows is not formalized.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Regular Polytopes"
+    authors:
+      - "H. S. M. Coxeter"
+    id: "isbn:9780486614809"
+    type: "book"
+    location: "Dover, 3rd edition, 1973"
+    relationship: "background"
+    note: "The standard coordinates of the 600-cell and the 120-cell as its polar (sections 8.4-8.5, Table I)."
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Formalized (Challenge, thirteen theorems): whiteQueen_card,
+    whiteQueen_dist_ge, whiteCells_card, redQueen_card, redQueen_dist_ge,
+    redQueen_edges, redFaces_card, redFace_pentagon, redFace_two_cells,
+    redCells_card, redCell_dodecahedron, redQueen_layers, whiteQueen_layers.
+    Not formalized: that the convex hull of the Red Queen is a convex polytope
+    whose faces are exactly these pentagons and cells (the faces and cells are
+    defined by the construction, round the edges and corners of the White
+    Queen); that a configuration with the stated distances is congruent to a
+    regular pentagon or dodecahedron (a standard fact: the distances determine
+    the Gram matrix).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the definitions, the statements, the bridge
+        from the real coordinates to the exact Z[phi] lists of records 079 and
+        040, and the new clique check, and ran the Lake builds and the
+        comparator against Mathlib v4.35.0-rc2 on a Linux machine; no
+        native_decide (the data checks use decide +kernel).
+      cost:
+        wall_time: "one day (20 December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux machine"
+      prompting_notes: >-
+        DICTO set the entry (the White Queen and the Red Queen, the 120-cell
+        built from the 600-cell, with the counts and layers of record 040),
+        asked for readable definitions from coordinates and for a control on
+        every headline.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO posed the formalization and directed the work; every definition,
+    statement and proof was written by the agent. Every build was checked by a
+    full recompilation and #print axioms (only propext, Classical.choice and
+    Quot.sound). No independent human line-by-line audit of the Lean code has
+    been made.
+
+fidelity:
+  divergences: >-
+    (1) Points are coordinate vectors Fin 4 -> R and distances are compared
+    through their squares (sqDist). (2) The faces and cells of the Red Queen
+    are defined by the construction: the centres of the cells of the White
+    Queen round one of her edges, or round one of her corners. (3) Regularity
+    is stated by distances: a regular pentagon is five points in cyclic order
+    with sides a and diagonals phi a; a regular dodecahedron is the image of
+    the standard dodecahedron ((plus or minus 1)^3 and the cyclic orderings of
+    (0, plus or minus 1/phi, plus or minus phi)) under a bijection that
+    multiplies all distances by one factor. (4) The layers are stated with
+    heights h strictly decreasing, every corner at one of them and the given
+    count at each. (5) The lists of records 079 and 040 hold the mirror image
+    of the White Queen (odd orderings); the proof maps them by the reflection
+    swapping the last two coordinates, which fixes the corner (1, 0, 0, 0).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Solution is the Challenge word for word with each proof taken from the
+    library; the definitions of the Challenge are copied verbatim into the
+    library (Queens/Statement.lean). Each headline has a control in
+    Queens/Controls.lean (an odd ordering is not a corner; the least distances
+    1/phi and 1/4 are attained; the centre of a red cell is not its corner;
+    the neighbouring counts are refuted). The paper has not had human peer
+    review.
+
+alignment:
+  namespace: "Queens"
+  statements:
+    - source: "Record 040 / #65 §2: the White Queen has 120 corners on the unit sphere"
+      lean: "Queens.whiteQueen_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "The edge of the White Queen is her least distance, 1/phi"
+      lean: "Queens.whiteQueen_dist_ge"
+      module: "Challenge"
+      status: "proved"
+    - source: "The White Queen has 600 cells"
+      lean: "Queens.whiteCells_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: the Red Queen has 600 corners"
+      lean: "Queens.redQueen_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: the least distance of the Red Queen is 1/4"
+      lean: "Queens.redQueen_dist_ge"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: the Red Queen has 1200 edges"
+      lean: "Queens.redQueen_edges"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: the Red Queen has 720 pentagonal faces"
+      lean: "Queens.redFaces_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: each face is a regular pentagon"
+      lean: "Queens.redFace_pentagon"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: each face lies in two cells"
+      lean: "Queens.redFace_two_cells"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: the Red Queen has 120 cells"
+      lean: "Queens.redCells_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2: each cell is a regular dodecahedron at one corner of the White Queen"
+      lean: "Queens.redCell_dodecahedron"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2 Layers: fifteen layers of the Red Queen"
+      lean: "Queens.redQueen_layers"
+      module: "Challenge"
+      status: "proved"
+    - source: "#65 §2 Layers: nine layers of the White Queen"
+      lean: "Queens.whiteQueen_layers"
+      module: "Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib (finite sets, simple graphs, the golden ratio and its
+  irrationality); H. S. M. Coxeter, whose coordinates of the 600-cell are
+  used.

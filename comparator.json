@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Queens.whiteQueen_card",
+    "Queens.whiteQueen_dist_ge",
+    "Queens.whiteCells_card",
+    "Queens.redQueen_card",
+    "Queens.redQueen_dist_ge",
+    "Queens.redQueen_edges",
+    "Queens.redFaces_card",
+    "Queens.redFace_pentagon",
+    "Queens.redFace_two_cells",
+    "Queens.redCells_card",
+    "Queens.redCell_dodecahedron",
+    "Queens.redQueen_layers",
+    "Queens.whiteQueen_layers"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
