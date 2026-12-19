@@ -48,7 +48,7 @@ small declaration for every kernel, and the files are chained by their imports s
 
 Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. All thirteen theorems depend only on `propext`,
 `Classical.choice` and `Quot.sound`. Neither `sorry` nor `native_decide` is used. Every Lean file uses the module
-system. Check locally with `lake build` and `scripts/verify-comparator.sh`.
+system. Check locally with `lake build` and `scripts/verify-comparator.sh`. The entry is submitted through the Palomar submission form, https://submit.palomar-registry.org/.
 
 ## How it was made
 
