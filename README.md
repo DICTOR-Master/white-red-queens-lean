@@ -29,7 +29,7 @@ the 8 points `±eᵢ`, the 16 points `(±1/2, ±1/2, ±1/2, ±1/2)` and the 96 s
 - `Queens/Statement.lean`: the definitions of the Challenge, copied verbatim.
 - `Queens/Rec079/`, `Queens/Rec040/`: DICTO's records 079 (the 600 corners of the 120-cell of radius √8 over ℤ[φ],
   their least distance) and 040 (the Red Queen built from the White Queen: cells, edges, pentagons, dodecahedra,
-  layers), as Lean modules. The two corner lists are copied verbatim from DICTO's Dehn–Hadwiger entry (dehn-hadwiger-4d-lean, DehnHadwiger/DH12Data.lean). Every list is checked by `decide +kernel`; nothing about the data is assumed.
+  layers), as Lean modules. The two corner lists are copied verbatim from DICTO's Lean library (its exact lists L8 and V8); every fact used about them is re-checked here. Every list is checked by `decide +kernel`; nothing about the data is assumed.
 - `Queens/BridgeW.lean`: ℤ[φ] → ℝ is injective (φ is irrational); the readable White Queen and model dodecahedron are
   exactly the images of the exact lists (membership checked over all orderings and sign changes).
 - `Queens/CliqueDefs.lean`, `Queens/Clique0..7.lean`: new check, every four corners pairwise one edge apart lie on
