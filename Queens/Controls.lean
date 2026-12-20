@@ -7,10 +7,10 @@ public import Queens.Proofs
 /-!
 # The White Queen and the Red Queen: controls
 
-Each headline has a perturbed statement that is proved false. The three geometric ones test the definitions
+Controls on the definitions and the counts. The three geometric ones test the definitions
 themselves: an odd ordering of `(φ/2, 1/2, 1/(2φ), 0)` is not a corner of the White Queen (the even orderings matter);
-the least distances `1/φ` and `1/4` are attained (they are not mere lower bounds). The numerical ones refute the
-neighbouring counts.
+the least distances `1/φ` and `1/4` are attained (they are not mere lower bounds). The numerical one shows that the
+counts are not interchanged.
 -/
 
 namespace Queens.Proof

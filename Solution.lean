@@ -15,7 +15,7 @@ coordinates `±φ/2, ±1/2, ±1/(2φ), 0` in an even ordering of the positions (
 **Her cells** (`whiteCells`) are the sets of four of her corners pairwise at distance `1/φ`, her edge.
 
 **The Red Queen** (`redQueen`) is the set of the centres of the White Queen's cells (`centroid`: the mean of a finite
-set of points). She is the regular 120-cell:
+set of points). The statements give her the counts and shapes of the regular 120-cell:
 * she has 600 corners, and no two are closer than `1/4`; the graph joining corners at distance `1/4`
   (`redQueenGraph`) has 1200 edges;
 * her faces (`redFaces`): round each edge of the White Queen (`whiteGraph`), the centres of the cells that contain
@@ -30,8 +30,8 @@ set of points). She is the regular 120-cell:
 corners of the Red Queen take fifteen values, with 20, 20, 30, 60, 60, 60, 20, 60, 20, 60, 60, 60, 30, 20, 20 corners
 in turn; those of the 120 corners of the White Queen take nine values, with 1, 12, 20, 12, 30, 12, 20, 12, 1 corners.
 
-Distances are compared through their squares (`sqDist`). Idea and names: DICTO (the White Queen and the Red Queen,
-20 December 2026).
+Distances are compared through their squares (`sqDist`). Names: DICTO (the White Queen 600-cell and the Red Queen 120-cell,
+2026).
 -/
 
 namespace Queens

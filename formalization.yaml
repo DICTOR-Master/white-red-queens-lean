@@ -53,10 +53,15 @@ sources:
     location: "https://doi.org/10.5281/zenodo.23716140"
     relationship: "formalizes"
     note: >-
-      Section 2 (the Red Queen built from the White Queen: corners, edges,
-      pentagons, dodecahedral cells, the fifteen and nine layers) is
-      formalized, from the coordinates of the White Queen. Not formalized: the
-      five pyramids, the perspective shadows and the stellations.
+      Of Section 2, formalized: the 600 corners as the cell centres, the 1200
+      edges (as pairs at the least distance 1/4), the 720 regular pentagons each
+      in two cells, the 120 regular dodecahedral cells, and the fifteen and nine
+      layer counts. Proved in the library but not among the compared
+      statements: edges are the pairs of cells sharing a triangle, four edges
+      at every corner, all corners on one sphere. Not formalized: three
+      dodecahedra round every edge, the exchange of the two cores, the
+      perspective views; and Sections 3 to 6 (the five pyramids, the shadows,
+      the star core, the atlas).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "The White Queen 600-cell: an Exact Atlas of the Slices and Shadows of the 600-cell, and its Fifteen Cleo Shells"
@@ -79,8 +84,21 @@ sources:
     type: "book"
     location: "Dover, 3rd edition, 1973"
     relationship: "background"
-    note: "The standard coordinates of the 600-cell and the 120-cell as its polar (sections 8.4-8.5, Table I)."
+    note: "The standard coordinates of the 600-cell, and the 120-cell as its reciprocal (polar)."
     author_endorsement: "n/a"
+  - title: "Dehn-Hadwiger in four dimensions (Lean entry dehn-hadwiger-4d-lean, paper #116)"
+    authors:
+      - "DICTO"
+    id: "https://github.com/DICTOR-Master/dehn-hadwiger-4d-lean"
+    type: "other"
+    location: "https://github.com/DICTOR-Master/dehn-hadwiger-4d-lean/blob/5a2cf4c/DehnHadwiger/DH12Data.lean"
+    relationship: "background"
+    note: >-
+      Its exact Z[phi] lists L8 (the 600 corners of the 120-cell, radius sqrt 8)
+      and V8 (the 120 corners of the 600-cell, doubled) are copied verbatim into
+      Queens/Rec079/C120Data.lean and Queens/Rec040/Tables.lean; every fact
+      used about them is re-checked here. None of its theorems is used.
+    author_endorsement: "participated"
 
 status:
   scope: >-
@@ -149,20 +167,23 @@ review:
   notes: >-
     The Solution is the Challenge word for word with each proof taken from the
     library; the definitions of the Challenge are copied verbatim into the
-    library (Queens/Statement.lean). Each headline has a control in
-    Queens/Controls.lean (an odd ordering is not a corner; the least distances
-    1/phi and 1/4 are attained; the centre of a red cell is not its corner;
-    the neighbouring counts are refuted). The paper has not had human peer
+    library (Queens/Statement.lean). Controls in Queens/Controls.lean: an odd
+    ordering is not a corner; the least distances 1/phi and 1/4 are attained;
+    the centre of a red cell is not its corner; the counts are not
+    interchanged (120 against 600, 720 against 1200). The pentagon side, the
+    two cells, the factor phi/8 and the layer lists are controlled by
+    perturbed copies of Solution.lean, which fail to check (run outside this
+    repository). The paper has not had human peer
     review.
 
 alignment:
   namespace: "Queens"
   statements:
-    - source: "Record 040 / #65 §2: the White Queen has 120 corners on the unit sphere"
+    - source: "#65 §1 and #63: the White Queen has 120 corners (here on the unit sphere)"
       lean: "Queens.whiteQueen_card"
       module: "Challenge"
       status: "proved"
-    - source: "The edge of the White Queen is her least distance, 1/phi"
+    - source: "No two corners of the White Queen are closer than 1/phi (attained: whiteCells_card gives cells at that distance)"
       lean: "Queens.whiteQueen_dist_ge"
       module: "Challenge"
       status: "proved"
@@ -174,7 +195,7 @@ alignment:
       lean: "Queens.redQueen_card"
       module: "Challenge"
       status: "proved"
-    - source: "#65 §2: the least distance of the Red Queen is 1/4"
+    - source: "#65 §2 'all edges equal': no two corners of the Red Queen are closer than 1/4 (attained: redQueen_edges)"
       lean: "Queens.redQueen_dist_ge"
       module: "Challenge"
       status: "proved"
@@ -202,11 +223,11 @@ alignment:
       lean: "Queens.redCell_dodecahedron"
       module: "Challenge"
       status: "proved"
-    - source: "#65 §2 Layers: fifteen layers of the Red Queen"
+    - source: "#65 §2 Layers: fifteen layers of the 600 corners of the Red Queen (counts only; the heights are not stated)"
       lean: "Queens.redQueen_layers"
       module: "Challenge"
       status: "proved"
-    - source: "#65 §2 Layers: nine layers of the White Queen"
+    - source: "#65 §2 Layers: nine layers of the 120 cells of the Red Queen round one cell, stated for the 120 corners of the White Queen, on whose rays the cell centres lie (redCell_dodecahedron)"
       lean: "Queens.whiteQueen_layers"
       module: "Challenge"
       status: "proved"
