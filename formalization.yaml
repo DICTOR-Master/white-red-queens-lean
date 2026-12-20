@@ -88,12 +88,11 @@ sources:
     author_endorsement: "n/a"
 
 related_formalizations:
-  - id: "https://github.com/DICTOR-Master/dehn-hadwiger-4d-lean/tree/5a2cf4ca1b3a5f14f9e2cfd5596189219bdd31e9"
+  - id: "PALOMAR-2026-11-21-000004"
     relationship: "other"
     note: >-
-      DICTO's Lean entry dehn-hadwiger-4d-lean (paper #116), at commit
-      5a2cf4ca1b3a5f14f9e2cfd5596189219bdd31e9, file
-      DehnHadwiger/DH12Data.lean. Its exact Z[phi] lists L8 (the 600 corners
+      DICTO's registered entry PALOMAR-2026-11-21-000004 (paper #116; archived
+      software record 10.5281/zenodo.24411429), file DehnHadwiger/DH12Data.lean. Its exact Z[phi] lists L8 (the 600 corners
       of the 120-cell, radius sqrt 8) and V8 (the 120 corners of the 600-cell,
       doubled) are copied verbatim into Queens/Rec079/C120Data.lean and
       Queens/Rec040/Tables.lean. Every fact used about them is re-checked here
